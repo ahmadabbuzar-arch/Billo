@@ -1,0 +1,459 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>💞 Billu ❤️ Billo | Emotional Dosti Shayari 💞</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Baloo+2:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(145deg, #ffe6f0 0%, #ffe0e7 35%, #ffefdb 100%);
+            font-family: 'Quicksand', 'Baloo 2', cursive, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* floating elements for emotional vibe */
+        .floating-element {
+            position: fixed;
+            font-size: 1.1rem;
+            opacity: 0.4;
+            pointer-events: none;
+            animation: softFloat 9s linear infinite;
+            z-index: 0;
+        }
+
+        @keyframes softFloat {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0.3; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* main card */
+        .greeting-card {
+            max-width: 1300px;
+            width: 100%;
+            background: rgba(255, 250, 245, 0.9);
+            backdrop-filter: blur(3px);
+            border-radius: 70px 70px 70px 50px;
+            box-shadow: 0 25px 40px rgba(160, 100, 120, 0.2);
+            padding: 30px 20px 40px;
+            border: 2px solid #fec5d0;
+            z-index: 2;
+            transition: all 0.3s;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #cf6f8b, #f5a97f);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: 1px;
+        }
+
+        .sub {
+            text-align: center;
+            font-size: 1rem;
+            font-weight: 600;
+            background: #ffe9e2dd;
+            display: inline-block;
+            width: auto;
+            margin: 0 auto 30px;
+            padding: 6px 24px;
+            border-radius: 50px;
+            color: #b1556e;
+            backdrop-filter: blur(4px);
+        }
+
+        /* cats row */
+        .cats-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 40px;
+            margin: 20px 0 35px;
+        }
+
+        .cat-card {
+            flex: 1;
+            min-width: 270px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: transform 0.2s;
+        }
+
+        .cat-card:hover {
+            transform: translateY(-6px);
+        }
+
+        /* speech bubble - emotional style */
+        .bubble {
+            max-width: 320px;
+            background: #fffef7;
+            border-radius: 42px;
+            padding: 20px 22px;
+            margin-bottom: 20px;
+            box-shadow: 0 15px 25px rgba(180, 90, 100, 0.15);
+            border: 2px solid #ffe0c4;
+            min-height: 130px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-size: 1rem;
+            font-weight: 500;
+            color: #2f2323;
+            font-family: 'Baloo 2', 'Quicksand', cursive;
+            line-height: 1.48;
+            position: relative;
+        }
+
+        .cat-card:first-child .bubble::before {
+            content: "💙";
+            position: absolute;
+            bottom: -16px;
+            left: 18px;
+            font-size: 24px;
+        }
+
+        .cat-card:last-child .bubble::after {
+            content: "💗";
+            position: absolute;
+            bottom: -16px;
+            right: 18px;
+            font-size: 24px;
+        }
+
+        /* cat avatars */
+        .cat-avatar {
+            width: 145px;
+            height: 145px;
+            background: #ffdfcf;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 10px 0;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            border: 4px solid #fff3e0;
+            cursor: pointer;
+            animation: softBounce 2.8s infinite ease;
+        }
+
+        @keyframes softBounce {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-5px); }
+        }
+
+        .cat-avatar img {
+            width: 112px;
+            height: 112px;
+            object-fit: contain;
+            filter: drop-shadow(2px 4px 8px rgba(0,0,0,0.1));
+        }
+
+        .cat-name {
+            font-size: 2rem;
+            font-weight: 800;
+            background: linear-gradient(145deg, #e07792, #f79d6e);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-top: 5px;
+        }
+
+        /* button */
+        .btn-shayari {
+            background: linear-gradient(110deg, #f097aa, #ffc8a2);
+            border: none;
+            padding: 14px 32px;
+            font-size: 1.25rem;
+            font-weight: bold;
+            border-radius: 60px;
+            color: #401f2a;
+            cursor: pointer;
+            box-shadow: 0 10px 18px #e58b9b;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin: 15px auto 10px;
+            font-family: 'Baloo 2', cursive;
+            width: fit-content;
+            transition: 0.2s;
+        }
+
+        .btn-shayari i {
+            font-size: 1.4rem;
+            animation: softPulse 1.4s infinite;
+        }
+
+        @keyframes softPulse {
+            0%, 100% { transform: scale(1); opacity: 0.9; }
+            50% { transform: scale(1.1); opacity: 1; }
+        }
+
+        .btn-shayari:hover {
+            transform: scale(1.02);
+            background: linear-gradient(110deg, #ffabbd, #ffd8b5);
+        }
+
+        .btn-shayari:disabled {
+            opacity: 0.6;
+            transform: scale(0.98);
+            cursor: wait;
+        }
+
+        /* loading dots */
+        .typing {
+            display: inline-flex;
+            gap: 6px;
+        }
+        .typing span {
+            width: 8px;
+            height: 8px;
+            background: #d9627c;
+            border-radius: 50%;
+            animation: blinkWave 1.2s infinite;
+        }
+        .typing span:nth-child(2) { animation-delay: 0.2s; }
+        .typing span:nth-child(3) { animation-delay: 0.4s; }
+        @keyframes blinkWave {
+            0%, 100% { opacity: 0.2; transform: translateY(0);}
+            50% { opacity: 1; transform: translateY(-4px);}
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 35px;
+            font-size: 0.75rem;
+            color: #ba7a6a;
+            font-weight: 500;
+        }
+
+        @media (max-width: 780px) {
+            .cats-row { flex-direction: column; align-items: center; gap: 30px; }
+            .bubble { max-width: 260px; font-size: 0.9rem; }
+            h1 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="greeting-card">
+    <h1>🐾 Billu 🤝 Billo 🐾</h1>
+    <div style="text-align: center;"><div class="sub">✨ Emotional Dosti Shayari ✨ Dil se ✨</div></div>
+
+    <div class="cats-row">
+        <!-- Billu -->
+        <div class="cat-card" id="billuCard">
+            <div class="bubble" id="billuBubble">
+                💙 Billu : "Dosti ka rishta gehra hota hai, bin kahe sab samajh aata hai" 💙
+            </div>
+            <div class="cat-avatar">
+                <img src="https://cdn-icons-png.flaticon.com/512/1998/1998672.png" alt="Billu" onerror="this.src='https://cdn-icons-png.flaticon.com/512/616/616408.png'">
+            </div>
+            <div class="cat-name">Billu 🧡</div>
+        </div>
+
+        <!-- Billo -->
+        <div class="cat-card" id="billoCard">
+            <div class="bubble" id="billoBubble">
+                🌸 Billo : "Sachcha dost woh hota hai jo aankhon se padh leta hai dard" 🌸
+            </div>
+            <div class="cat-avatar">
+                <img src="https://cdn-icons-png.flaticon.com/512/616/616430.png" alt="Billo" onerror="this.src='https://cdn-icons-png.flaticon.com/512/1998/1998628.png'">
+            </div>
+            <div class="cat-name">Billo 💗</div>
+        </div>
+    </div>
+
+    <button class="btn-shayari" id="generateBtn">
+        <i class="fas fa-feather-alt"></i> Emotional Shayari <i class="fas fa-heart"></i>
+    </button>
+    <footer>
+        💫 AI se generated emotional dosti shayari | Gehra ehsaas | Billu ❤️ Billo 💫<br>
+        💌 har shayari me dosti ka sukoon, aur emotional bonding 💌
+    </footer>
+</div>
+
+<script>
+    // Groq API details
+    const GROQ_API_KEY = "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";
+    const GROQ_ENDPOINT = "https://api.groq.com/openai/v1/chat/completions";
+    const MODEL_NAME = "llama-3.3-70b-versatile";
+
+    const billuBubble = document.getElementById('billuBubble');
+    const billoBubble = document.getElementById('billoBubble');
+    const generateBtn = document.getElementById('generateBtn');
+    let isGenerating = false;
+
+    async function callGroqAPI(messages, temperature = 0.85, maxTokens = 230) {
+        try {
+            const response = await fetch(GROQ_ENDPOINT, {
+                method: "POST",
+                headers: {
+                    "Authorization": `Bearer ${GROQ_API_KEY}`,
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    model: MODEL_NAME,
+                    messages: messages,
+                    temperature: temperature,
+                    max_tokens: maxTokens,
+                    top_p: 0.92,
+                    frequency_penalty: 0.4,
+                    presence_penalty: 0.3
+                })
+            });
+            if (!response.ok) {
+                const errorText = await response.text();
+                throw new Error(`API Error ${response.status}: ${errorText}`);
+            }
+            const data = await response.json();
+            if (data.choices && data.choices[0] && data.choices[0].message) {
+                return data.choices[0].message.content.trim();
+            }
+            throw new Error("Invalid API response");
+        } catch (err) {
+            console.error("Groq call failed:", err);
+            throw err;
+        }
+    }
+
+    // 1. Generate EMOTIONAL FRIENDSHIP shayari (deep, heartfelt, dosti-focused)
+    // No mandatory "Billo" name. Focus on emotional bonding, trust, feelings.
+    async function generateEmotionalDostiShayari() {
+        const systemPrompt = `You are Billu, a thoughtful and emotional male cat. You write deep, soulful shayari about friendship (dosti). 
+RULES:
+- The shayari must be emotional, heartfelt, touching the core of true friendship.
+- Topics: trust, understanding, silent support, tears, happiness in sorrow, being there for each other.
+- No romantic love talk — only pure friendship emotions.
+- Write in Hinglish (using Roman script, no Devanagari characters). Use simple but meaningful words.
+- Length: 2-4 lines. End each line with a natural emotional flow (rhyming is optional but emotional impact is key).
+- Do not force any specific name; just write from the heart.
+- Examples: "Dosti ka rishta kuch aisa hota hai, khushi mein muskaan, gam mein saath rota hai" or "Jab sab chhod jayein, tu mil jaaye, toh lagta hai jaise andhero mein suraj nikal aaye".
+Return ONLY the shayari text.`;
+        
+        const userPrompt = `Billu, aaj ek emotional dosti shayari likh. Gehra ehsaas, dil ko chhoo lene wali. True friendship ke baare mein.`;
+        const messages = [{ role: "system", content: systemPrompt }, { role: "user", content: userPrompt }];
+        const shayari = await callGroqAPI(messages, 0.9, 230);
+        return shayari;
+    }
+
+    // 2. Generate Billo's emotional reply (caring, warm, friendship based)
+    async function generateEmotionalBilloReply(billuShayari) {
+        const systemReact = `You are Billo, a very sweet, empathetic female cat. Billu shared an emotional friendship shayari. Now you reply with a touching, warm, and emotional message in return. 
+RULES:
+- Reply should be short (1-2 lines), full of gratitude and emotional connection.
+- Keep it Hinglish (Roman script only, no Devanagari).
+- Focus on friendship, trust, understanding — no romance.
+- You can include your name "Billo" naturally if you wish, but not mandatory.
+- Very heartfelt tone. Example: "Billo ki aankhein bhar aayi, teri shayari ne dil ko chu liya Billu" OR "Dosti ke ehsaas lafzon se bade hote hain, teri baaton mein asli apnapan hai".
+Return only the reply.`;
+        const userReact = `Billu ki emotional shayari: "${billuShayari}" . Ab Billo ka emotional reply likh.`;
+        const messages = [{ role: "system", content: systemReact }, { role: "user", content: userReact }];
+        const reply = await callGroqAPI(messages, 0.85, 140);
+        return reply;
+    }
+
+    // UI Helpers
+    function setBilluLoading() {
+        billuBubble.innerHTML = `<div class="typing"><span></span><span></span><span></span></div><div style="margin-top:8px;">💭 Billu soch raha hai dil ki baat...</div>`;
+    }
+    function setBilloLoading() {
+        billoBubble.innerHTML = `<div class="typing"><span></span><span></span><span></span></div><div style="margin-top:8px;">🌸 Billo dil se sun rahi hai...</div>`;
+    }
+    function updateBillu(text) {
+        let formatted = text.replace(/\n/g, '<br>');
+        billuBubble.innerHTML = `💙 "${formatted}" 💙`;
+        billuBubble.style.background = "#fffbf2";
+    }
+    function updateBillo(text) {
+        let formatted = text.replace(/\n/g, '<br>');
+        billoBubble.innerHTML = `🌸 ${formatted} 🌸`;
+        billoBubble.style.background = "#fff4f0";
+    }
+
+    function createFloatingEmotions(count = 5) {
+        for (let i = 0; i < count; i++) {
+            const el = document.createElement('div');
+            const icons = ['💙', '💗', '🌸', '✨', '🕊️', '💫', '🌙', '🌟'];
+            el.innerHTML = icons[Math.floor(Math.random() * icons.length)];
+            el.classList.add('floating-element');
+            el.style.left = Math.random() * 100 + '%';
+            el.style.fontSize = (Math.random() * 18 + 14) + 'px';
+            el.style.animationDuration = (Math.random() * 6 + 5) + 's';
+            document.body.appendChild(el);
+            setTimeout(() => el.remove(), 8000);
+        }
+    }
+
+    // main generation
+    async function generateEmotionalChat() {
+        if (isGenerating) return;
+        isGenerating = true;
+        generateBtn.disabled = true;
+        setBilluLoading();
+        setBilloLoading();
+
+        try {
+            const shayari = await generateEmotionalDostiShayari();
+            updateBillu(shayari);
+            createFloatingEmotions(3);
+            const reply = await generateEmotionalBilloReply(shayari);
+            updateBillo(reply);
+            createFloatingEmotions(4);
+        } catch (err) {
+            console.warn("AI Error, using fallback emotional verses:", err);
+            const fallbackShayari = "Dosti woh nahi jo dikhti hai, dosti woh hai jo mehsoos hoti hai. Chahe door ho ya paas, ehsaas hamesha saath hota hai.";
+            const fallbackReply = "Billo ki aankhen nam ho gayi, teri har baat sachchi hai Billu. Dosti ka matlab tu hai.";
+            updateBillu(fallbackShayari);
+            updateBillo(fallbackReply);
+            createFloatingEmotions(3);
+        } finally {
+            isGenerating = false;
+            generateBtn.disabled = false;
+        }
+    }
+
+    generateBtn.addEventListener('click', () => {
+        generateEmotionalChat();
+        generateBtn.style.transform = "scale(0.96)";
+        setTimeout(() => generateBtn.style.transform = "", 120);
+    });
+
+    // initial load with deep emotional shayari
+    async function firstLoad() {
+        try {
+            await generateEmotionalChat();
+        } catch (e) {
+            billuBubble.innerHTML = "💙 'Dosti ka ehsaas lafzon se bhi gehra, tu hai toh lagta hai sab kuch apna sa' 💙";
+            billoBubble.innerHTML = "🌸 'Billo ke dil mein shukriya hai Billu, teri shayari ne rooh ko choo liya' 🌸";
+        }
+        setInterval(() => {
+            if (Math.random() > 0.78) createFloatingEmotions(1);
+        }, 6000);
+    }
+    window.addEventListener('load', firstLoad);
+</script>
+</body>
+</html>
+```
